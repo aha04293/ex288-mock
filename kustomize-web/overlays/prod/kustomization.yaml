@@ -1,0 +1,19 @@
+resources:
+- ../../base
+
+namePrefix: prod-
+
+namespace: ex288-prod
+
+
+patches:
+- path: deployment.yaml
+
+labels:
+- pairs:
+    env: prod
+
+configMapGenerator:
+- name: kweb-config
+  literals:
+  - APP_MODE=production

@@ -1,0 +1,6 @@
+#!/bin/bash
+
+echo "---> custom run"
+
+# 元のrunスクリプトの実行
+/usr/libexec/s2i/run

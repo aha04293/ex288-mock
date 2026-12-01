@@ -1,0 +1,76 @@
+apiVersion: template.openshift.io/v1
+kind: Template
+metadata:
+  name: ex288-app
+objects:
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    labels:
+      app: ${APP_NAME}
+    name: ${APP_NAME}
+    namespace: ${NAMESPACE}
+  spec:
+    replicas: ${{REPLICAS}}
+    selector:
+      matchLabels:
+        app: ${APP_NAME}
+    template:
+      metadata:
+        labels:
+          app: ${APP_NAME}
+      spec:
+        containers:
+        - image: registry.access.redhat.com/ubi9/httpd-24
+          name: httpd-24
+- apiVersion: v1
+  kind: Service
+  metadata:
+    labels:
+      app: ${APP_NAME}
+    name: ${APP_NAME}
+    namespace: ${NAMESPACE}
+  spec:
+    ports:
+    - name: 8080-tcp
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: ${APP_NAME}
+- apiVersion: route.openshift.io/v1
+  kind: Route
+  metadata:
+    labels:
+      app: ${APP_NAME}
+    name: ${APP_NAME}
+    namespace: ${NAMESPACE}
+  spec:
+    host: ${APP_NAME}-${NAMESPACE}.apps-crc.testing
+    port:
+      targetPort: 8080-tcp
+    to:
+      kind: Service
+      name: ${APP_NAME}
+- apiVersion: v1
+  stringData:
+    password: ${APP_PASSWORD} 
+  kind: Secret
+  metadata:
+    name: ${APP_NAME}
+    namespace: ${NAMESPACE}
+  type: Opaque
+parameters:
+- description: app name
+  name: APP_NAME
+  required: true
+- description: replicas
+  name: REPLICAS
+  value: "2"
+- description: The random user password for app
+  generate: expression
+  name: APP_PASSWORD
+  from: "[a-zA-Z0-9]{16}"
+- description: namespace
+  name: NAMESPACE
+  required: true

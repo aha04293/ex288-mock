@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+
+# 元のassembleの実行
+/usr/libexec/s2i/assemble
+
+# テスト
+npm test

@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: kweb
+  name: kweb
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kweb
+  template:
+    metadata:
+      labels:
+        app: kweb
+    spec:
+      containers:
+      - image: registry.access.redhat.com/ubi9/httpd-24
+        name: httpd-24

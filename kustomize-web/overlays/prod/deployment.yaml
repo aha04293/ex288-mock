@@ -1,0 +1,15 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: kweb
+  name: kweb
+spec:
+  replicas: 3 
+  template:
+    spec:
+      containers:
+      - name: httpd-24
+        envFrom:
+          - configMapRef:
+              name: kweb-config
